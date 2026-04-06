@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Smart Glucose Monitoring System</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0a0a0a;
+  color: white;
+}
+
+.slide {
+  display: none;
+  height: 100vh;
+  padding: 60px;
+  box-sizing: border-box;
+}
+
+.active {
+  display: block;
+}
+
+h1 {
+  color: #00e6e6;
+}
+
+ul {
+  font-size: 20px;
+  line-height: 1.6;
+}
+
+p {
+  font-size: 20px;
+}
+
+button {
+  position: fixed;
+  bottom: 20px;
+  padding: 10px 20px;
+  font-size: 16px;
+  border: none;
+  background: #00e6e6;
+  cursor: pointer;
+}
+
+#prev { left: 20px; }
+#next { right: 20px; }
+
+</style>
+</head>
+
+<body>
+
+<!-- Slide 1 -->
+<div class="slide active">
+  <h1>Smart Glucose Bottle Monitoring System</h1>
+  <p>IoT Based Healthcare Project</p>
+</div>
+
+<!-- Slide 2 -->
+<div class="slide">
+  <h1>Introduction</h1>
+  <p>
+    Smart glucose monitoring system is an IoT-based solution used to monitor 
+    the level of glucose bottles in hospitals automatically.
+  </p>
+  <p>
+    It helps in reducing manual work and ensures patient safety by providing alerts.
+  </p>
+</div>
+
+<!-- Slide 3 -->
+<div class="slide">
+  <h1>Why is it Necessary? (1)</h1>
+  <ul>
+    <li>Manual monitoring is difficult and time-consuming</li>
+    <li>Nurses cannot continuously check every patient</li>
+    <li>Risk of bottle getting empty unnoticed</li>
+  </ul>
+</div>
+
+<!-- Slide 4 -->
+<div class="slide">
+  <h1>Why is it Necessary? (2)</h1>
+  <ul>
+    <li>Prevents air bubbles entering bloodstream</li>
+    <li>Provides real-time monitoring</li>
+    <li>Improves hospital efficiency</li>
+  </ul>
+</div>
+
+<!-- Slide 5 -->
+<div class="slide">
+  <h1>Components Used</h1>
+  <ul>
+    <li>Load Cell</li>
+    <li>HX711 Amplifier</li>
+    <li>ESP32 / Arduino</li>
+    <li>Buzzer</li>
+    <li>Power Supply</li>
+    <li>WiFi Module</li>
+  </ul>
+</div>
+
+<!-- Slide 6 -->
+<div class="slide">
+  <h1>Load Cell</h1>
+  <p>
+    Load cell is used to measure the weight of the glucose bottle.
+    It converts force into electrical signal.
+  </p>
+</div>
+
+<!-- Slide 7 -->
+<div class="slide">
+  <h1>HX711 Amplifier</h1>
+  <p>
+    HX711 amplifies the small signal received from the load cell.
+    It converts analog signal into digital data for processing.
+  </p>
+</div>
+
+<!-- Slide 8 -->
+<div class="slide">
+  <h1>ESP32 / Arduino</h1>
+  <p>
+    Microcontroller processes the data received from HX711.
+    It sends alerts and controls the system.
+  </p>
+</div>
+
+<!-- Slide 9 -->
+<div class="slide">
+  <h1>Buzzer & WiFi Module</h1>
+  <p>
+    Buzzer gives alert when glucose level is low.
+  </p>
+  <p>
+    WiFi module helps in sending data to mobile or cloud for remote monitoring.
+  </p>
+</div>
+
+<!-- Slide 10 -->
+<div class="slide">
+  <h1>Working Principle</h1>
+  <ul>
+    <li>Load cell measures bottle weight</li>
+    <li>HX711 converts signal to digital</li>
+    <li>Microcontroller processes data</li>
+    <li>Alert is triggered when level is low</li>
+  </ul>
+</div>
+
+<!-- Slide 11 -->
+<div class="slide">
+  <h1>Conclusion</h1>
+  <p>
+    This system helps in improving patient safety and reduces manual monitoring.
+    It is a cost-effective and efficient IoT solution for hospitals.
+  </p>
+</div>
+
+<!-- Slide 12 -->
+<div class="slide">
+  <h1>Thank You</h1>
+  <p>
+    Presented by:<br><br>
+    Sitapara Vishv K.<br>
+    Solanki Akhilesh B.<br>
+    Vasani Raj V.
+  </p>
+</div>
+
+<button id="prev" onclick="prevSlide()">Previous</button>
+<button id="next" onclick="nextSlide()">Next</button>
+
+<script>
+let slides = document.querySelectorAll(".slide");
+let current = 0;
+
+function showSlide(index) {
+  slides[current].classList.remove("active");
+  current = (index + slides.length) % slides.length;
+  slides[current].classList.add("active");
+}
+
+function nextSlide() {
+  showSlide(current + 1);
+}
+
+function prevSlide() {
+  showSlide(current - 1);
+}
+</script>
+
+</body>
+</html>
